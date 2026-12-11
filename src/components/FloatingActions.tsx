@@ -60,53 +60,29 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
       )}
 
       {/* 2. Professional Direct Call Button */}
-      <div className="relative group">
-        <a
-          href={`tel:${COMPANY_INFO.phoneRaw}`}
-          className="w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-[#1E40AF] via-[#2563EB] to-[#3B82F6] text-white shadow-[0_8px_20px_-4px_rgba(37,99,235,0.45)] hover:shadow-[0_12px_28px_-4px_rgba(37,99,235,0.65)] flex items-center justify-center transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 active:scale-95 border border-white/20"
-          title="Direct Call"
-          aria-label={`Call Pioneer Fab Tech at ${COMPANY_INFO.phone}`}
-        >
-          <Phone className="w-5 h-5 sm:w-5.5 sm:h-5.5 text-white group-hover:rotate-12 transition-transform duration-200" />
-        </a>
-
-        {/* Desktop Tooltip */}
-        <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none group-hover:-translate-y-1 z-50">
-          <div className="px-3 py-1.5 rounded-lg bg-slate-900/95 backdrop-blur-md text-white text-xs font-semibold whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
-            <Phone className="w-3 h-3 text-blue-400" />
-            <span>Call {COMPANY_INFO.phone}</span>
-          </div>
-          <div className="w-2 h-2 bg-slate-900 rotate-45 -mt-1 border-r border-b border-white/10" />
-        </div>
-      </div>
+      <a
+        href={`tel:${COMPANY_INFO.phoneRaw}`}
+        className="group w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-[#1E40AF] via-[#2563EB] to-[#3B82F6] text-white shadow-[0_8px_20px_-4px_rgba(37,99,235,0.45)] hover:shadow-[0_12px_28px_-4px_rgba(37,99,235,0.65)] flex items-center justify-center transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 active:scale-95 border border-white/20"
+        aria-label={`Call Pioneer Fab Tech at ${COMPANY_INFO.phone}`}
+      >
+        <Phone className="w-5 h-5 sm:w-5.5 sm:h-5.5 text-white group-hover:rotate-12 transition-transform duration-200" />
+      </a>
 
       {/* 3. Professional Official WhatsApp Button */}
-      <div className="relative group">
-        <a
-          href={COMPANY_INFO.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#2BE271] text-white shadow-[0_8px_20px_-4px_rgba(37,211,102,0.5)] hover:shadow-[0_12px_28px_-4px_rgba(37,211,102,0.7)] flex items-center justify-center transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 active:scale-95 border border-white/25"
-          title="Chat on WhatsApp"
-          aria-label="Chat with Pioneer Fab Tech on WhatsApp"
-        >
-          <WhatsAppIcon className="w-6 h-6 sm:w-6.5 sm:h-6.5 text-white fill-white group-hover:scale-105 transition-transform duration-200" />
+      <a
+        href={COMPANY_INFO.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group relative w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#2BE271] text-white shadow-[0_8px_20px_-4px_rgba(37,211,102,0.5)] hover:shadow-[0_12px_28px_-4px_rgba(37,211,102,0.7)] flex items-center justify-center transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 active:scale-95 border border-white/25"
+        aria-label="Chat with Pioneer Fab Tech on WhatsApp"
+      >
+        <WhatsAppIcon className="w-6 h-6 sm:w-6.5 sm:h-6.5 text-white fill-white group-hover:scale-105 transition-transform duration-200" />
 
-          {/* Active Online Indicator (lightweight without continuous fixed-layer repaint) */}
-          <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5 pointer-events-none">
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-white ring-2 ring-emerald-400/35 shadow-xs"></span>
-          </span>
-        </a>
-
-        {/* Desktop Tooltip */}
-        <div className="absolute bottom-full mb-2.5 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none group-hover:-translate-y-1 z-50">
-          <div className="px-3 py-1.5 rounded-lg bg-slate-900/95 backdrop-blur-md text-white text-xs font-semibold whitespace-nowrap shadow-xl border border-white/10 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
-            <span>Chat on WhatsApp</span>
-          </div>
-          <div className="w-2 h-2 bg-slate-900 rotate-45 -mt-1 border-r border-b border-white/10" />
-        </div>
-      </div>
+        {/* Active Online Indicator (lightweight without continuous fixed-layer repaint) */}
+        <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5 pointer-events-none">
+          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-white ring-2 ring-emerald-400/35 shadow-xs"></span>
+        </span>
+      </a>
     </div>
   );
 };
