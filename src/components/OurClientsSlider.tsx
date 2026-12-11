@@ -176,8 +176,9 @@ export const OurClientsSlider: React.FC = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [touchedIdx, setTouchedIdx] = useState<number | null>(null);
-  const [dragOffsetPx, setDragOffsetPx] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragOffsetRef = useRef(0);
   const lastWidthRef = useRef<number>(0);
   const touchStartXRef = useRef<number | null>(null);
   const touchStartYRef = useRef<number | null>(null);
@@ -237,12 +238,16 @@ export const OurClientsSlider: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Slide smoothly every 2.8s when visible & idle
+  // Slide smoothly every 2.8s when visible & idle on desktop (yield 100% to native touch on mobile)
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (isPaused || !isVisible || prefersReduced) return;
+    const isMobileDevice =
+      typeof window !== 'undefined' &&
+      (window.matchMedia?.('(max-width: 768px)').matches ||
+        ('ontouchstart' in window && window.matchMedia?.('(pointer: coarse)').matches));
+    if (isPaused || !isVisible || prefersReduced || isMobileDevice) return;
 
     const timer = setInterval(() => {
       if (document.hidden) return;
@@ -289,8 +294,13 @@ export const OurClientsSlider: React.FC = () => {
     }
 
     if (isHorizontalSwipeRef.current) {
-      setIsTransitionEnabled(false);
-      setDragOffsetPx(Math.max(-cardWidth * 0.9, Math.min(cardWidth * 0.9, dx)));
+      const clampedDx = Math.max(-cardWidth * 0.9, Math.min(cardWidth * 0.9, dx));
+      dragOffsetRef.current = clampedDx;
+      if (trackRef.current) {
+        trackRef.current.style.transition = 'none';
+        const baseOffset = -(offsetIndex * (cardWidth + gap));
+        trackRef.current.style.transform = `translate3d(${baseOffset + clampedDx}px, 0, 0)`;
+      }
     }
   };
 
@@ -300,9 +310,12 @@ export const OurClientsSlider: React.FC = () => {
       touchStartXRef.current = null;
       touchStartYRef.current = null;
       isHorizontalSwipeRef.current = null;
+      dragOffsetRef.current = 0;
 
+      if (trackRef.current) {
+        trackRef.current.style.transition = '';
+      }
       setIsTransitionEnabled(true);
-      setDragOffsetPx(0);
 
       if (Math.abs(deltaX) > 40) {
         if (deltaX < 0) {
@@ -310,13 +323,16 @@ export const OurClientsSlider: React.FC = () => {
         } else {
           setOffsetIndex((prev) => (prev <= 0 ? total - 1 : prev - 1));
         }
+      } else if (trackRef.current) {
+        const baseOffset = -(offsetIndex * (cardWidth + gap));
+        trackRef.current.style.transform = `translate3d(${baseOffset}px, 0, 0)`;
       }
     }
     if (touchResumeTimerRef.current) clearTimeout(touchResumeTimerRef.current);
     touchResumeTimerRef.current = setTimeout(() => setIsPaused(false), 2600);
   };
 
-  const translateX = -(offsetIndex * (cardWidth + gap)) + dragOffsetPx;
+  const translateX = -(offsetIndex * (cardWidth + gap));
 
   return (
     <section className="py-12 sm:py-16 bg-white overflow-hidden">
@@ -341,6 +357,7 @@ export const OurClientsSlider: React.FC = () => {
           onTouchCancel={handleTouchEnd}
         >
           <div
+            ref={trackRef}
             onTransitionEnd={handleTransitionEnd}
             className={`flex transform-gpu ${
               isTransitionEnabled ? 'transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)]' : ''

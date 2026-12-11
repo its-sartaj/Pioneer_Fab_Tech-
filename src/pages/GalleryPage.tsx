@@ -96,14 +96,13 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !('IntersectionObserver' in window)) {
+    if (prefersReduced || isMobileView || !('IntersectionObserver' in window)) {
       cards.forEach((card) => card.classList.add('is-gallery-revealed'));
       return;
     }
 
-    const isDesktop = !isMobileView;
     cards.forEach((card, index) => {
-      const delayMs = isDesktop ? (index % 3) * 30 : (index % 2) * 20;
+      const delayMs = (index % 3) * 30;
       card.style.transitionDelay = `${delayMs}ms`;
     });
 
@@ -116,10 +115,18 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
           }
         });
       },
-      { threshold: 0.04, rootMargin: '0px 0px 40px 0px' }
+      { threshold: 0.01, rootMargin: '80px 0px 140px 0px' }
     );
 
-    cards.forEach((card) => observer.observe(card));
+    const vh = window.innerHeight || 900;
+    cards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < vh + 120 && rect.bottom >= -120) {
+        card.classList.add('is-gallery-revealed');
+      } else {
+        observer.observe(card);
+      }
+    });
     return () => observer.disconnect();
   }, [isMobileView]);
 
