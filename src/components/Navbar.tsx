@@ -8,7 +8,7 @@ import {
   ChevronRight,
   ArrowRight
 } from 'lucide-react';
-import { COMPANY_INFO, SERVICES, PROJECTS, INFRASTRUCTURE_SPECS, OFFICIAL_CERTIFICATES, MATERIAL_SUPPLY_ITEMS } from '../data/siteData';
+import { COMPANY_INFO, SERVICES, PROJECTS, OFFICIAL_CERTIFICATES, MATERIAL_SUPPLY_ITEMS } from '../data/siteData';
 import { WhatsAppIcon } from './FloatingActions';
 import { prefetchPageChunk } from '../utils/prefetchPages';
 
@@ -33,10 +33,6 @@ interface NavbarProps {
 interface SubMenuItem {
   id: string;
   title: string;
-  subtitle: string;
-  image?: string;
-  tag: string;
-  specs?: string;
   targetPage: PageId;
 }
 
@@ -127,24 +123,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onMobil
     }, 200);
   };
 
-  // Structured menu items for each dropdown with interactive hover preview
+  // Structured menu items for each dropdown
   const servicesSubItems: SubMenuItem[] = SERVICES.map((s) => ({
     id: s.id,
     title: s.title,
-    subtitle: s.subtitle,
-    image: s.heroImage,
-    tag: s.category,
-    specs: `Lead Time: ${s.specifications.standardLeadTime} • Grades: ${s.specifications.materialGrades.split(',')[0]}`,
     targetPage: 'services',
   }));
 
   const projectsSubItems: SubMenuItem[] = PROJECTS.map((p) => ({
     id: p.id,
     title: p.title,
-    subtitle: `${p.location} • ${p.clientType}`,
-    image: p.image,
-    tag: p.categoryLabel,
-    specs: `Materials: ${p.materials.slice(0, 2).join(', ')}`,
     targetPage: 'projects',
   }));
 
@@ -152,25 +140,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onMobil
     {
       id: 'company-overview',
       title: 'Company Profile & Heritage',
-      subtitle: 'Over a decade of architectural metalcraft in Vasai-Virar, Palghar',
-      tag: 'Company Story',
-      specs: 'Founded in Vasai • 850+ Projects Delivered',
       targetPage: 'about',
     },
     {
       id: 'core-process',
       title: '5-Step Engineering Workflow',
-      subtitle: 'From CAD drafting & laser profiling to turnkey site installation',
-      tag: 'Engineering Workflow',
-      specs: 'IS 2062 & SS 304/316 Certified Fabrication',
       targetPage: 'about',
     },
     {
       id: 'leadership',
       title: 'Quality & In-House Workshop',
-      subtitle: 'Direct manufacturing facility without middleman markups',
-      tag: 'In-House Facility',
-      specs: 'Modern CNC Fiber Laser & Hydraulic Bending',
       targetPage: 'about',
     },
   ];
@@ -178,20 +157,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onMobil
   const certSubItems: SubMenuItem[] = OFFICIAL_CERTIFICATES.map((c) => ({
     id: c.id,
     title: c.shortTitle,
-    subtitle: `${c.ministryDepartment} • Reg: ${c.certNumber}`,
-    image: c.previewImage,
-    tag: c.badge,
-    specs: `No: ${c.certNumber} • Valid & In Good Standing`,
     targetPage: 'certificates',
   }));
 
   const materialsSubItems: SubMenuItem[] = MATERIAL_SUPPLY_ITEMS.map((m) => ({
     id: m.id,
     title: m.name,
-    subtitle: m.subtitle,
-    image: m.image,
-    tag: m.categoryLabel,
-    specs: m.specsSummary,
     targetPage: 'materials',
   }));
 

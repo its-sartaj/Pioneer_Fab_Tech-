@@ -1,22 +1,3 @@
-export interface WorkProcessStep {
-  id: number;
-  stepNumber: string;
-  title: string;
-  hindiDescription: string;
-  englishDescription: string;
-  iconName: string;
-  deliverables: string[];
-}
-
-export interface MetricItem {
-  id: string;
-  count: number;
-  suffix: string;
-  label: string;
-  hindiLabel: string;
-  description: string;
-}
-
 export interface ProjectItem {
   id: string;
   title: string;
@@ -75,81 +56,6 @@ export const COMPANY_INFO = {
   copyright: '© 2026 Pioneer Fab Tech. All Rights Reserved.  | Designed & Developed by Sajid Web Solution',
   logoUrl: '/assets/images/pioneer_fab_tech_official_logo.webp',
 };
-
-export const WORK_PROCESS: WorkProcessStep[] = [
-  {
-    id: 1,
-    stepNumber: '01',
-    title: 'Requirement Discussion',
-    hindiDescription: 'Customer ki requirement samajhna.',
-    englishDescription: 'Comprehensive client consultation, space understanding, design preferences, and structural load requirements.',
-    iconName: 'MessageSquare',
-    deliverables: ['Client brief audit', 'Site measurement schedule', 'Budget & material orientation'],
-  },
-  {
-    id: 2,
-    stepNumber: '02',
-    title: 'Design & Planning',
-    hindiDescription: 'Drawings, dimensions aur planning.',
-    englishDescription: 'Precision 2D CAD layouts, 3D parametric modeling, structural calculation, and fabrication blue-prints.',
-    iconName: 'Compass',
-    deliverables: ['Detailed CAD drawings', '3D visual renders', 'Material Bill of Quantities (BOQ)'],
-  },
-  {
-    id: 3,
-    stepNumber: '03',
-    title: 'Fabrication',
-    hindiDescription: 'Manufacturing aur fabrication work.',
-    englishDescription: 'High-precision CNC fiber laser cutting, hydraulic bending, specialized TIG/MIG welding, and fine polishing.',
-    iconName: 'Hammer',
-    deliverables: ['CNC laser profile cutting', 'Argon TIG/MIG welding', 'PVD / mirror / satin surface finishing'],
-  },
-  {
-    id: 4,
-    stepNumber: '04',
-    title: 'Quality Inspection',
-    hindiDescription: 'Workmanship aur measurements check.',
-    englishDescription: 'Rigorous tolerance inspection, weld joint penetration checks, dimensional verification, and pre-fit staging.',
-    iconName: 'CheckCircle2',
-    deliverables: ['Tolerance audit (±0.5mm)', 'Weld integrity testing', 'Protective film packaging'],
-  },
-  {
-    id: 5,
-    stepNumber: '05',
-    title: 'Installation & Handover',
-    hindiDescription: 'Site fitting aur project completion.',
-    englishDescription: 'Professional on-site laser leveling, mechanical anchoring, glass fitting, cleaning, and final project sign-off.',
-    iconName: 'Truck',
-    deliverables: ['On-site laser leveled installation', 'Hardware torque tightening', 'Client handover & warranty certification'],
-  },
-];
-
-export const METRICS: MetricItem[] = [
-  {
-    id: 'delivered',
-    count: 850,
-    suffix: '+',
-    label: 'Projects Delivered',
-    hindiLabel: 'Safal Projects Complete',
-    description: 'From bespoke luxury spiral stairs to heavy industrial plant mezzanines.',
-  },
-  {
-    id: 'clients',
-    count: 620,
-    suffix: '+',
-    label: 'Happy Clients',
-    hindiLabel: 'Santusht Grahak',
-    description: 'Trusted by architects, interior designers, commercial brands, and homeowners.',
-  },
-  {
-    id: 'ongoing',
-    count: 28,
-    suffix: '+',
-    label: 'Projects On-Going',
-    hindiLabel: 'Chalu Sites & Work',
-    description: 'Active installation & fabrication sites in Mumbai, Thane, Pune & Palghar.',
-  },
-];
 
 export const SERVICES: ServiceItem[] = [
   {
@@ -484,45 +390,6 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const INDUSTRIES = [
-  {
-    id: 'commercial',
-    title: 'Commercial & Retail Showrooms',
-    description: 'High-impact entrance storefronts, structural staircases, glass partitions, and decorative display metalwork for luxury retail and flagship stores.',
-    metrics: '180+ Completed Stores',
-  },
-  {
-    id: 'residential',
-    title: 'Luxury Residential Villas & Apartments',
-    description: 'Bespoke spiral staircases, SS/glass balcony railings, gold PVD laser cut partitions, entrance gates, and designer stainless steel interiors.',
-    metrics: '320+ Private Residences',
-  },
-  {
-    id: 'hospitality',
-    title: 'Hotels, Banquets & Fine Dining',
-    description: 'Grand lobby elevator cladding, ornate metal screens, architectural wine cellar racks, and exterior architectural facade canopies.',
-    metrics: '65+ Hospitality Venues',
-  },
-  {
-    id: 'corporate',
-    title: 'Corporate Headquarters & IT Parks',
-    description: 'Double-flight atrium staircases, frameless conference room partitions, heavy-duty stainless balustrades, and modern facade cladding.',
-    metrics: '140+ Office Spaces',
-  },
-  {
-    id: 'industrial',
-    title: 'Industrial Warehouses & Plant Facilities',
-    description: 'Structural steel mezzanines, plant maintenance stair towers, anti-slip platform gratings, machine guards, and heavy safety barriers.',
-    metrics: '110+ Factories & Sheds',
-  },
-  {
-    id: 'institutional',
-    title: 'Healthcare & Entertainment Complexes',
-    description: 'Cleanroom stainless steel fixtures, hospital grade antibacterial SS railings, arena safety barriers, and accessible ramp handrails.',
-    metrics: '35+ Institutional Sites',
-  },
-];
-
 export const INFRASTRUCTURE_SPECS = [
   {
     machine: 'CNC High-Speed Fiber Laser Cutting System',
@@ -576,7 +443,6 @@ export interface OfficialCertificateItem {
   category: string;
   badge: string;
   pdfUrl: string;
-  previewImage: string;
   description: string;
   highlights: { label: string; value: string }[];
   standard: string;
@@ -598,7 +464,6 @@ export const OFFICIAL_CERTIFICATES: OfficialCertificateItem[] = [
     category: 'Central & State Tax Registration',
     badge: 'Form GST REG-06 Verified',
     pdfUrl: '/assets/aistudio/GST_Certificate_e62e8b0e.pdf',
-    previewImage: '/assets/images/gst_cert_preview_1793876909399.webp',
     description: 'Statutory registration under the Central Goods and Services Tax Act, 2017 & Maharashtra Goods and Services Tax Act, 2017. Validates commercial tax status and official taxpayer credentials.',
     standard: 'GSTIN: 27CADPB7453H1ZS',
     details: 'Government of India Form GST REG-06 registered at Vasai Virar, Palghar, Maharashtra - 401208.',
@@ -625,7 +490,6 @@ export const OFFICIAL_CERTIFICATES: OfficialCertificateItem[] = [
     category: 'Government Recognized Enterprise',
     badge: 'Micro Enterprise (2025-26)',
     pdfUrl: '/assets/aistudio/Print___Udyam_Registration_Certificate_Updated_42ee8545.pdf',
-    previewImage: '/assets/images/udyam_cert_preview_1793876923612.webp',
     description: 'National MSME enterprise accreditation issued under the Micro, Small and Medium Enterprises Development Act, 2006. Classified under NIC 46620 for architectural & structural metals wholesale and engineering.',
     standard: 'Udyam No: UDYAM-MH-17-0184039',
     details: 'Ministry of MSME, Govt. of India verified Micro Enterprise based in Palghar district.',
@@ -652,7 +516,6 @@ export const OFFICIAL_CERTIFICATES: OfficialCertificateItem[] = [
     category: 'State Statutory Compliance',
     badge: 'Form II-A Enrolment Verified',
     pdfUrl: '/assets/aistudio/PTEC_Certificate_e18b408a.pdf',
-    previewImage: '/assets/images/ptec_cert_preview_1793876936574.webp',
     description: 'Statutory certificate of enrolment issued under Section 5 of the Maharashtra State Tax on Professions, Trades, Callings and Employments Act, 1975, certifying compliance and operational authority in Vasai East Industrial Estate.',
     standard: 'PTEC No: 99755077995P',
     details: 'Maharashtra State Tax Department Form II-A registered in Vasai East Industrial Estate, Palghar.',
@@ -872,35 +735,6 @@ export const MATERIAL_SUPPLY_ITEMS: MaterialSupplyItem[] = [
     applications: ['Coastal & marine architectural framing', 'Chemical plant pipe racks & equipment skids', 'Cleanroom mezzanine platforms & walkways', 'Heavy facade curtain wall sub-structures'],
     inStock: true,
     specsSummary: 'Angles, Channels, H-Beams • Laser-Fused & HRAP • 304 & 316L',
-  },
-];
-
-export const QUALITY_CERTIFICATIONS = OFFICIAL_CERTIFICATES;
-
-export const FAQS = [
-  {
-    q: 'What is the fabrication and delivery timeline for custom architectural work?',
-    a: 'Typical lead time is 15 to 25 working days. This includes detailed 3D CAD modeling, material procurement, CNC laser cutting, rolling, workshop pre-assembly, finishing, and on-site laser-guided installation.',
-  },
-  {
-    q: 'Do you supply certified raw materials with Mill Test Certificates (MTC)?',
-    a: 'Yes, all our stainless steel sheets, coils, pipes, fittings, flanges, aluminium, copper, and titanium are supplied with genuine Mill Test Certificates (EN 10204 3.1) and complete chemical and mechanical test reports.',
-  },
-  {
-    q: 'Where is Pioneer Fab Tech located, and do you service sites outside Vasai-Virar?',
-    a: 'Our central fabrication workshop is located at S.No.233 H.No.2 Shop No.03 Jay Ambe Chawl Lake Vasai Virar, Palghar (Maharashtra 401208). We actively execute projects across Mumbai, Thane, Navi Mumbai, Pune, Nashik, and select interstate high-end architectural sites.',
-  },
-  {
-    q: 'What materials and finishes do you provide for decorative partition screens?',
-    a: 'We work primarily with SS 304, SS 316, Brass, and architectural aluminum. Finishes include Titanium Gold Mirror, Rose Gold Hairline, Black Titanium, Antique Bronze, and specialized outdoor powder coating.',
-  },
-  {
-    q: 'Can I upload our architect’s CAD or PDF drawing for a quotation?',
-    a: 'Yes! You can use our "Project Enquiry Form" on this website to upload your CAD, PDF, or reference sketch. You can also directly WhatsApp us your drawings at +91 90295 55233 for immediate evaluation.',
-  },
-  {
-    q: 'Do you handle on-site installation and fitting?',
-    a: 'Yes, 100%. We have our own certified team of site engineers, riggers, and welders who perform precise site measurements, mechanical anchoring, glass installation, and final clean handover.',
   },
 ];
 

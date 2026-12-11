@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-export interface ClientItem {
+interface ClientItem {
   id: string;
   name: string;
   renderLogo: (isActive?: boolean) => React.ReactNode;
 }
 
-export const CLIENTS_LIST: ClientItem[] = [
+const CLIENTS_LIST: ClientItem[] = [
   // 1. Berlly Stone Pvt Ltd
   {
     id: 'berlly-stone',

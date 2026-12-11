@@ -5,7 +5,6 @@ import { loadPdfJs } from '../utils/loadPdfJs';
 interface OriginalPdfFirstPageProps {
   pdfUrl: string;
   title: string;
-  fallbackImage?: string;
   zoom?: number;
   onNumPagesLoaded?: (numPages: number) => void;
   pageNumber?: number;
@@ -20,7 +19,6 @@ interface OriginalPdfFirstPageProps {
 export const OriginalPdfFirstPage: React.FC<OriginalPdfFirstPageProps> = ({
   pdfUrl,
   title,
-  fallbackImage,
   zoom = 1,
   onNumPagesLoaded,
   pageNumber = 1,
@@ -30,7 +28,7 @@ export const OriginalPdfFirstPage: React.FC<OriginalPdfFirstPageProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const [useFallbackImage, setUseFallbackImage] = useState<boolean>(false);
+  const [useIframeFallback, setUseIframeFallback] = useState<boolean>(false);
   const [numPages, setNumPages] = useState<number>(1);
   const [stageSize, setStageSize] = useState<{ width: number; height: number }>({
     width: typeof window !== 'undefined' ? window.innerWidth : 1024,
@@ -62,14 +60,14 @@ export const OriginalPdfFirstPage: React.FC<OriginalPdfFirstPageProps> = ({
   useEffect(() => {
     let isCancelled = false;
     setLoading(true);
-    setUseFallbackImage(false);
+    setUseIframeFallback(false);
 
     const renderPage = async () => {
       try {
         const pdfjsLib = await loadPdfJs();
         if (isCancelled || !pdfjsLib) {
           if (!isCancelled) {
-            setUseFallbackImage(true);
+            setUseIframeFallback(true);
             setLoading(false);
           }
           return;
@@ -113,7 +111,7 @@ export const OriginalPdfFirstPage: React.FC<OriginalPdfFirstPageProps> = ({
         }
       } catch {
         if (!isCancelled) {
-          setUseFallbackImage(true);
+          setUseIframeFallback(true);
           setLoading(false);
         }
       }
@@ -150,69 +148,31 @@ export const OriginalPdfFirstPage: React.FC<OriginalPdfFirstPageProps> = ({
         numPages > 1 ? 'pb-14' : 'pb-2 sm:pb-4'
       }`}
     >
-      {loading && !fallbackImage && (
+      {loading && (
         <div className="m-auto flex flex-col items-center gap-3 text-slate-300 py-10">
           <Loader2 className="w-8 h-8 animate-spin text-amber-400" />
           <p className="text-xs font-medium">Loading full certificate view...</p>
         </div>
       )}
 
-      {useFallbackImage ? (
-        fallbackImage ? (
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="m-auto bg-white rounded-lg shadow-2xl border border-white/15 overflow-hidden flex items-center justify-center"
-            style={{
-              maxWidth: zoom > 1 ? 'none' : `${availW}px`,
-              maxHeight: zoom > 1 ? 'none' : `${availH}px`,
-            }}
-          >
-            <img
-              src={fallbackImage}
-              alt={title}
-              decoding="async"
-              style={{
-                maxWidth: zoom > 1 ? 'none' : `${availW}px`,
-                maxHeight: zoom > 1 ? 'none' : `${availH}px`,
-                width: zoom > 1 ? `${Math.floor(availW * zoom)}px` : 'auto',
-                height: 'auto',
-              }}
-              className="object-contain block select-none"
-            />
-          </div>
-        ) : (
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="m-auto w-full max-w-4xl h-full bg-white rounded-lg shadow-2xl overflow-hidden"
-          >
-            <iframe
-              src={`${pdfUrl}#page=${pageNumber}&view=Fit`}
-              title={title}
-              className="w-full h-full border-0"
-            />
-          </div>
-        )
+      {useIframeFallback ? (
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="m-auto w-full max-w-4xl h-full bg-white rounded-lg shadow-2xl overflow-hidden"
+        >
+          <iframe
+            src={`${pdfUrl}#page=${pageNumber}&view=Fit`}
+            title={title}
+            className="w-full h-full border-0"
+          />
+        </div>
       ) : (
         <div
           onClick={(e) => e.stopPropagation()}
-          className="m-auto relative bg-white rounded-lg shadow-[0_20px_60px_rgba(0,0,0,0.6)] border border-white/20 overflow-hidden shrink-0"
+          className={`m-auto relative bg-white rounded-lg shadow-[0_20px_60px_rgba(0,0,0,0.6)] border border-white/20 overflow-hidden shrink-0 ${
+            loading ? 'hidden' : 'block'
+          }`}
         >
-          {/* Instant preview placeholder while PDF canvas renders */}
-          {loading && fallbackImage && (
-            <img
-              src={fallbackImage}
-              alt={title}
-              decoding="async"
-              style={{
-                maxWidth: `${availW}px`,
-                maxHeight: `${availH}px`,
-                width: 'auto',
-                height: 'auto',
-              }}
-              className="block object-contain select-none"
-            />
-          )}
-
           <canvas
             ref={canvasRef}
             style={
@@ -220,7 +180,7 @@ export const OriginalPdfFirstPage: React.FC<OriginalPdfFirstPageProps> = ({
                 ? { width: `${displayWidth}px`, height: `${displayHeight}px` }
                 : { maxWidth: `${availW}px`, maxHeight: `${availH}px`, width: 'auto', height: 'auto' }
             }
-            className={`block select-none ${loading ? 'hidden' : 'block'}`}
+            className="block select-none"
           />
 
           {/* Compact Floating Multi-Page Switcher when PDF has 2+ pages */}

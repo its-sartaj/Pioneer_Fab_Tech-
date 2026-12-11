@@ -1,75 +1,54 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { PageId } from './Navbar';
-
-interface HeroSliderProps {
-  onNavigate?: (page: PageId) => void;
-}
 
 interface SlideItem {
   id: number;
-  image: string;
   imageMob: string;
   imageDesk: string;
   deskWidth: number;
   deskHeight: number;
   mobWidth: number;
   mobHeight: number;
-  badge: string;
   headline: string;
   description: string;
-  specs: string[];
-  projectTag: string;
 }
 
 const SLIDES: SlideItem[] = [
   {
     id: 1,
-    image: '/assets/aistudio/hero_slide_1_desk.webp',
     imageMob: '/assets/aistudio/hero_slide_1_mob.webp',
     imageDesk: '/assets/aistudio/hero_slide_1_desk.webp',
     deskWidth: 1080,
     deskHeight: 1064,
     mobWidth: 720,
     mobHeight: 709,
-    badge: 'Architectural Structural Fabrication',
     headline: 'Architectural Steel & Precision Spiral Staircases',
     description: 'Bespoke helical staircases, double-height atrium steelwork, and floor-to-ceiling glass lobby installations engineered with IS 2062 heavy structural steel and master craftsmanship.',
-    specs: ['Bespoke Helical Geometry', 'IS 2062 Tested Steel', 'Turnkey Site Erection'],
-    projectTag: 'Modern Glass Atrium & Helical Staircase',
   },
   {
     id: 2,
-    image: '/assets/aistudio/hero_slide_2_desk.webp',
     imageMob: '/assets/aistudio/hero_slide_2_mob.webp',
     imageDesk: '/assets/aistudio/hero_slide_2_desk.webp',
     deskWidth: 1080,
     deskHeight: 1016,
     mobWidth: 720,
     mobHeight: 677,
-    badge: 'CNC Fiber Laser & PVD Coating',
     headline: 'Luxury CNC Laser Cut Jali & Decorative Partitions',
     description: 'Sub-millimeter CNC fiber laser cut metal screens, luxury titanium PVD gold partitions, and architectural geometric room dividers for premium residences and hospitality interiors.',
-    specs: ['0.1mm Precision Laser Cut', 'Titanium PVD Gold Coating', 'Grade 304 / 316 Stainless Steel'],
-    projectTag: 'Geometric Cubic PVD Gold Partition',
   },
   {
     id: 3,
-    image: '/assets/aistudio/hero_slide_3_desk.webp',
     imageMob: '/assets/aistudio/hero_slide_3_mob.webp',
     imageDesk: '/assets/aistudio/hero_slide_3_desk.webp',
     deskWidth: 1080,
     deskHeight: 1072,
     mobWidth: 720,
     mobHeight: 714,
-    badge: 'Commercial Facades & Glazing',
     headline: 'Commercial Glass Facades & Boutique Storefronts',
     description: 'Heavy-duty stainless steel & aluminium architectural storefronts, frameless structural glass facades, and automated luxury commercial entrance systems engineered for lasting durability.',
-    specs: ['Toughened Safety Glass', 'Precision Weather Seals', 'Architectural Portal Framing'],
-    projectTag: 'Boutique Storefront & Commercial Entrance',
   },
 ];
 
-export const HeroSlider: React.FC<HeroSliderProps> = () => {
+export const HeroSlider: React.FC = () => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [prevIdx, setPrevIdx] = useState<number | null>(null);
   const [hasEntered, setHasEntered] = useState(false);

@@ -3,11 +3,9 @@ import {
   MapPin, 
   CheckCircle2, 
   ArrowRight, 
-  Filter,
   MessageCircle,
   ChevronLeft,
   ChevronRight,
-  Grid,
   ShieldCheck,
   Phone,
   Eye

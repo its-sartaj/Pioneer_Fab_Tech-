@@ -1,15 +1,15 @@
-import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
+import { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
 import { Navbar, PageId } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { FloatingActions } from './components/FloatingActions';
 import { PageSkeleton } from './components/PageSkeleton';
 import { useGlobalScrollReveal } from './components/ScrollReveal';
-import { initSmoothScroll, smoothScrollTo } from './utils/smoothScroll';
+import { smoothScrollTo } from './utils/smoothScroll';
 import { pageLoaders, prefetchIdlePages } from './utils/prefetchPages';
 import { updatePageSeo } from './utils/seo';
 
-// Code-split secondary pages (especially GSAP-powered Gallery) for fast mobile initial load
+// Code-split secondary pages for fast mobile initial load
 const AboutPage = lazy(() => pageLoaders.about().then((m) => ({ default: m.AboutPage })));
 const ServicesPage = lazy(() => pageLoaders.services().then((m) => ({ default: m.ServicesPage })));
 const ProjectsPage = lazy(() => pageLoaders.projects().then((m) => ({ default: m.ProjectsPage })));
@@ -88,14 +88,9 @@ export default function App() {
     updatePageSeo(currentPage, selectedItemTarget);
   }, [currentPage, selectedItemTarget]);
 
-  // Initialize silky desktop wheel inertia & idle chunk prefetching
+  // Idle chunk prefetching
   useEffect(() => {
-    const cleanupScroll = initSmoothScroll();
-    const cleanupPrefetch = prefetchIdlePages();
-    return () => {
-      cleanupScroll();
-      cleanupPrefetch();
-    };
+    return prefetchIdlePages();
   }, []);
 
   // Sync URL on browser back/forward or direct link entry

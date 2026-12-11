@@ -7,10 +7,10 @@ interface PageMetadata {
   canonical: string;
 }
 
-export const SITE_NAME = 'Pioneer Fab Tech';
-export const BASE_DOMAIN = 'https://www.pioneerfabtech.com';
+const SITE_NAME = 'Pioneer Fab Tech';
+const BASE_DOMAIN = 'https://www.pioneerfabtech.com';
 
-export const PAGE_SEO_DATA: Record<PageId, PageMetadata> = {
+const PAGE_SEO_DATA: Record<PageId, PageMetadata> = {
   home: {
     title: 'Pioneer Fab Tech | Metal Fabrication, Laser & SS Railings',
     description: 'Pioneer Fab Tech in Mumbai & Vasai-Virar: 14+ years in spiral staircases, CNC laser cutting, SS & glass railings, facades & metal supply. +91 90295 55233.',

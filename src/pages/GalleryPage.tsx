@@ -8,14 +8,14 @@ interface GalleryPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-export interface GalleryItem {
+interface GalleryItem {
   id: string;
   src: string;
   direction: 'bottom' | 'left' | 'right';
 }
 
 // 61 Architectural & Industrial Fabrication Gallery Photos
-export const GALLERY_ITEMS: GalleryItem[] = [
+const GALLERY_ITEMS: GalleryItem[] = [
   { id: 'gal-1', src: '/assets/gallery/work_01.webp', direction: 'bottom' },
   { id: 'gal-2', src: '/assets/gallery/work_02.webp', direction: 'right' },
   { id: 'gal-3', src: '/assets/gallery/work_03.webp', direction: 'left' },

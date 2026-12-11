@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   ArrowRight 
 } from 'lucide-react';
-import { COMPANY_INFO, SERVICES } from '../data/siteData';
+import { SERVICES } from '../data/siteData';
 import { AutoSliderRow } from '../components/AutoSliderRow';
 import { PageId } from '../components/Navbar';
 import { HeroSlider } from '../components/HeroSlider';
@@ -21,7 +21,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div className="bg-slate-50 min-h-screen">
       
       {/* 1. Hero Section with 3 uploaded background images, clean typography, auto slide, no arrows */}
-      <HeroSlider onNavigate={onNavigate} />
+      <HeroSlider />
 
       {/* 2. Company Profile & About Us Section */}
       <section className="py-16 sm:py-20 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">

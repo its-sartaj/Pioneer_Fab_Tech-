@@ -10,11 +10,6 @@ const prefersReducedMotion = (): boolean => {
 };
 
 /**
- * Keeps API compatibility for route changes (no-op with native compositor scroll).
- */
-export const syncSmoothScroll = (_knownY?: number) => {};
-
-/**
  * Smoothly scrolls window to a target Y position (or immediately when reduced motion / immediate is set).
  */
 export const smoothScrollTo = (y: number, options?: { immediate?: boolean }) => {
@@ -39,12 +34,4 @@ export const smoothScrollIntoView = (element: HTMLElement | null, extraOffset = 
   const elementTop = element.getBoundingClientRect().top + window.scrollY;
   const destination = Math.max(0, elementTop - headerHeight - extraOffset);
   smoothScrollTo(destination);
-};
-
-/**
- * Native browser scrolling requires zero blocking wheel listeners.
- * Returns a no-op cleanup function for App lifecycle compatibility.
- */
-export const initSmoothScroll = (): (() => void) => {
-  return () => {};
 };

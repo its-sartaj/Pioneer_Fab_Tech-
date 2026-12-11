@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Download, ExternalLink, X, Maximize2, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { Download, ExternalLink, X, Maximize2, ZoomIn, ZoomOut, RotateCcw, Loader2, FileText } from 'lucide-react';
 import { PageId } from '../components/Navbar';
 import { loadPdfJs } from '../utils/loadPdfJs';
 import { OriginalPdfFirstPage } from '../components/OriginalPdfFirstPage';
@@ -10,7 +10,6 @@ interface CertificateItem {
   badgeLabel: string;
   title: string;
   pdfUrl: string;
-  previewImage: string;
 }
 
 const CERTIFICATES: CertificateItem[] = [
@@ -19,32 +18,29 @@ const CERTIFICATES: CertificateItem[] = [
     badgeLabel: 'GST CERTIFICATE',
     title: 'Government of India - GST Registration Certificate (Form GST REG-06)',
     pdfUrl: '/assets/aistudio/GST_Certificate_e62e8b0e.pdf',
-    previewImage: '/assets/images/gst_cert_preview_1793876909399.webp',
   },
   {
     id: 'udyam',
     badgeLabel: 'UDYAM CERTIFICATE',
     title: 'Ministry of MSME - Udyam Registration Certificate',
     pdfUrl: '/assets/aistudio/Print___Udyam_Registration_Certificate_Updated_42ee8545.pdf',
-    previewImage: '/assets/images/udyam_cert_preview_1793876923612.webp',
   },
   {
     id: 'ptec',
     badgeLabel: 'PTEC CERTIFICATE',
     title: 'Maharashtra State Tax - Profession Tax Certificate (Form II-A)',
     pdfUrl: '/assets/aistudio/PTEC_Certificate_e18b408a.pdf',
-    previewImage: '/assets/images/ptec_cert_preview_1793876936574.webp',
   },
 ];
 
 // Single Certificate Canvas Renderer Component
-const CertificateCanvas: React.FC<{ pdfUrl: string; previewImage: string; title: string }> = ({
+const CertificateCanvas: React.FC<{ pdfUrl: string; title: string }> = ({
   pdfUrl,
-  previewImage,
   title,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [rendered, setRendered] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let isCancelled = false;
@@ -86,7 +82,9 @@ const CertificateCanvas: React.FC<{ pdfUrl: string; previewImage: string; title:
           setRendered(true);
         }
       } catch {
-        // Falls back to previewImage below canvas
+        if (!isCancelled) {
+          setFailed(true);
+        }
       }
     };
 
@@ -102,23 +100,31 @@ const CertificateCanvas: React.FC<{ pdfUrl: string; previewImage: string; title:
       {/* If canvas rendered, display crisp vector canvas */}
       <canvas
         ref={canvasRef}
+        aria-label={title}
         className={`w-full h-full object-contain ${rendered ? 'block' : 'hidden'}`}
       />
-      {/* Fallback image while canvas renders */}
+      {/* Loading / error fallback while original PDF renders */}
       {!rendered && (
-        <img
-          src={previewImage}
-          alt={title}
-          className="w-full h-full object-contain"
-          loading="lazy"
-          decoding="async"
-        />
+        <div className="flex flex-col items-center justify-center gap-2 text-slate-400 px-4 text-center">
+          {failed ? (
+            <>
+              <FileText className="w-8 h-8 text-[#d95800]" />
+              <span className="text-xs font-semibold text-slate-600">{title}</span>
+              <span className="text-[11px] text-slate-500">Click to open original PDF</span>
+            </>
+          ) : (
+            <>
+              <Loader2 className="w-7 h-7 animate-spin text-[#d95800]" />
+              <span className="text-[11px] font-semibold text-slate-500">Loading PDF...</span>
+            </>
+          )}
+        </div>
       )}
     </div>
   );
 };
 
-export interface CertificatesPageProps {
+interface CertificatesPageProps {
   onNavigate?: (page: PageId) => void;
 }
 
@@ -254,7 +260,6 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ onNavigate }
       <OriginalPdfFirstPage
         pdfUrl={selectedCert.pdfUrl}
         title={selectedCert.title}
-        fallbackImage={selectedCert.previewImage}
         zoom={zoom}
         pageNumber={pageNumber}
         onPageChange={setPageNumber}
@@ -324,7 +329,6 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ onNavigate }
               <div className="w-full bg-white border-2 border-black p-2 sm:p-2.5 shadow-md hover:shadow-2xl transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 relative transform-gpu">
                 <CertificateCanvas
                   pdfUrl={cert.pdfUrl}
-                  previewImage={cert.previewImage}
                   title={cert.title}
                 />
 
