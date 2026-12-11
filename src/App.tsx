@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
+import { Component, type ErrorInfo, type ReactNode, useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
 import { Navbar, PageId } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -9,16 +9,92 @@ import { smoothScrollTo } from './utils/smoothScroll';
 import { pageLoaders, prefetchIdlePages } from './utils/prefetchPages';
 import { updatePageSeo } from './utils/seo';
 
-// Code-split secondary pages for fast mobile initial load
-const AboutPage = lazy(() => pageLoaders.about().then((m) => ({ default: m.AboutPage })));
-const ServicesPage = lazy(() => pageLoaders.services().then((m) => ({ default: m.ServicesPage })));
-const ProjectsPage = lazy(() => pageLoaders.projects().then((m) => ({ default: m.ProjectsPage })));
-const GalleryPage = lazy(() => pageLoaders.gallery().then((m) => ({ default: m.GalleryPage })));
-const MaterialSupplyPage = lazy(() => pageLoaders.materials().then((m) => ({ default: m.MaterialSupplyPage })));
-const InfrastructurePage = lazy(() => pageLoaders.infrastructure().then((m) => ({ default: m.InfrastructurePage })));
-const CertificatesPage = lazy(() => pageLoaders.certificates().then((m) => ({ default: m.CertificatesPage })));
-const ContactPage = lazy(() => pageLoaders.contact().then((m) => ({ default: m.ContactPage })));
-const EnquiryPage = lazy(() => pageLoaders.enquiry().then((m) => ({ default: m.EnquiryPage })));
+const RELOAD_GUARD_KEY = 'pft_chunk_reload_ts';
+
+const tryAutoRecoverChunkError = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  try {
+    const lastReload = Number(window.sessionStorage.getItem(RELOAD_GUARD_KEY) || '0');
+    const now = Date.now();
+    if (!lastReload || now - lastReload > 15000) {
+      window.sessionStorage.setItem(RELOAD_GUARD_KEY, String(now));
+      window.location.reload();
+      return true;
+    }
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+  return false;
+};
+
+const lazyWithRetry = <T extends Record<string, any>>(
+  loader: () => Promise<T>,
+  exportName: keyof T
+) =>
+  lazy(async () => {
+    try {
+      const mod = await loader();
+      return { default: mod[exportName] };
+    } catch (firstErr) {
+      try {
+        await new Promise((r) => setTimeout(r, 350));
+        const mod = await loader();
+        return { default: mod[exportName] };
+      } catch {
+        tryAutoRecoverChunkError();
+        throw firstErr;
+      }
+    }
+  });
+
+class RouteErrorBoundary extends Component<{ children: ReactNode; resetKey: string }, { hasError: boolean }> {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(_error: Error, _info: ErrorInfo) {
+    tryAutoRecoverChunkError();
+  }
+
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.hasError) {
+      this.setState({ hasError: false });
+    }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[55vh] flex flex-col items-center justify-center px-4 text-center gap-4">
+          <p className="text-slate-700 font-semibold text-base">
+            Updated version is loading. Please tap below to refresh this page.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 rounded-lg bg-[#d95800] hover:bg-[#ea6800] text-white font-bold text-sm cursor-pointer transition-colors"
+          >
+            Reload Page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+// Code-split secondary pages for fast mobile initial load with stale-chunk retry
+const AboutPage = lazyWithRetry(pageLoaders.about, 'AboutPage');
+const ServicesPage = lazyWithRetry(pageLoaders.services, 'ServicesPage');
+const ProjectsPage = lazyWithRetry(pageLoaders.projects, 'ProjectsPage');
+const GalleryPage = lazyWithRetry(pageLoaders.gallery, 'GalleryPage');
+const MaterialSupplyPage = lazyWithRetry(pageLoaders.materials, 'MaterialSupplyPage');
+const InfrastructurePage = lazyWithRetry(pageLoaders.infrastructure, 'InfrastructurePage');
+const CertificatesPage = lazyWithRetry(pageLoaders.certificates, 'CertificatesPage');
+const ContactPage = lazyWithRetry(pageLoaders.contact, 'ContactPage');
+const EnquiryPage = lazyWithRetry(pageLoaders.enquiry, 'EnquiryPage');
 
 const VALID_PAGES: PageId[] = [
   'home', 'about', 'services', 'projects', 'gallery', 
@@ -185,6 +261,7 @@ export default function App() {
       {/* Main Page Content - Fast, smooth transition with instant loading */}
       <main className="flex-1">
         <div key={currentPage} className="animate-in fade-in">
+          <RouteErrorBoundary resetKey={currentPage}>
           <Suspense fallback={<PageSkeleton />}>
             {currentPage === 'home' && <HomePage onNavigate={handleNavigate} />}
             {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
@@ -203,6 +280,7 @@ export default function App() {
             {currentPage === 'contact' && <ContactPage onNavigate={handleNavigate} />}
             {currentPage === 'enquiry' && <EnquiryPage />}
           </Suspense>
+          </RouteErrorBoundary>
         </div>
       </main>
 

@@ -44,23 +44,33 @@ const CertificateCanvas: React.FC<{ pdfUrl: string; title: string }> = ({
 
   useEffect(() => {
     let isCancelled = false;
+    let activeRenderTask: { cancel?: () => void } | null = null;
+    let activePdf: { destroy?: () => Promise<void> | void } | null = null;
+    setRendered(false);
+    setFailed(false);
 
     const renderPage = async () => {
       try {
         const pdfjsLib = await loadPdfJs();
-        if (isCancelled || !pdfjsLib) return;
+        if (isCancelled) return;
+        if (!pdfjsLib) {
+          setFailed(true);
+          return;
+        }
 
         const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+        activePdf = pdf;
         if (isCancelled) return;
 
         const page = await pdf.getPage(1);
         if (isCancelled) return;
 
         const canvas = canvasRef.current;
-        if (!canvas) return;
-
-        const context = canvas.getContext('2d');
-        if (!context) return;
+        const context = canvas?.getContext('2d');
+        if (!canvas || !context) {
+          setFailed(true);
+          return;
+        }
 
         // Render at up to 2x Retina DPR without exhausting mobile canvas memory
         const unscaledViewport = page.getViewport({ scale: 1 });
@@ -73,10 +83,12 @@ const CertificateCanvas: React.FC<{ pdfUrl: string; title: string }> = ({
         canvas.style.width = '100%';
         canvas.style.height = 'auto';
 
-        await page.render({
+        const renderTask = page.render({
           canvasContext: context,
           viewport: viewport,
-        }).promise;
+        });
+        activeRenderTask = renderTask;
+        await renderTask.promise;
 
         if (!isCancelled) {
           setRendered(true);
@@ -92,6 +104,16 @@ const CertificateCanvas: React.FC<{ pdfUrl: string; title: string }> = ({
 
     return () => {
       isCancelled = true;
+      try {
+        activeRenderTask?.cancel?.();
+      } catch {
+        // Ignore cancellation errors on unmount
+      }
+      try {
+        void activePdf?.destroy?.();
+      } catch {
+        // Ignore cleanup errors on unmount
+      }
     };
   }, [pdfUrl]);
 
@@ -307,7 +329,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ onNavigate }
       <section className="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Centered Heading in Dark Orange */}
-        <div className="text-center mb-10 sm:mb-12 reveal-word">
+        <div className="text-center mb-10 sm:mb-12">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#d95800] tracking-wide inline-block">
             Our Certificate
           </h2>
@@ -315,15 +337,13 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ onNavigate }
 
         {/* 3. Certificate Grid matching the exact reference design */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 justify-items-center">
-          {CERTIFICATES.map((cert, idx) => {
-            const delayClasses = ['', 'delay-75', 'delay-150'];
-            return (
+          {CERTIFICATES.map((cert) => (
               <button
                 type="button"
                 key={cert.id}
                 onClick={() => openCertificate(cert)}
                 aria-label={`Preview ${cert.title}`}
-                className={`text-left flex flex-col items-center w-full max-w-[340px] group cursor-pointer reveal-on-scroll ${delayClasses[idx] || ''}`}
+                className="text-left flex flex-col items-center w-full max-w-[340px] group cursor-pointer"
               >
               {/* Rectangular Black Frame */}
               <div className="w-full bg-white border-2 border-black p-2 sm:p-2.5 shadow-md hover:shadow-2xl transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 relative transform-gpu">
@@ -347,8 +367,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({ onNavigate }
                 </div>
               </div>
               </button>
-            );
-          })}
+          ))}
         </div>
 
       </section>

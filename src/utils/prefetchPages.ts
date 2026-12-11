@@ -17,8 +17,12 @@ const prefetchedSet = new Set<string>();
 /**
  * Warms a single lazy route chunk ahead of click (e.g. on nav hover/focus).
  */
-export const prefetchPageChunk = (page: PageId) => {
-  if (page === 'home' || prefetchedSet.has(page)) return;
+export const prefetchPageChunk = (page: PageId, warmAssets = false) => {
+  if (page === 'home') return;
+  if (warmAssets && page === 'certificates') {
+    void import('./loadPdfJs').then((m) => m.loadPdfJs().catch(() => {}));
+  }
+  if (prefetchedSet.has(page)) return;
   if (page in pageLoaders) {
     prefetchedSet.add(page);
     void pageLoaders[page as keyof typeof pageLoaders]().catch(() => {

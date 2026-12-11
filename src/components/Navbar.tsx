@@ -273,10 +273,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onMobil
                     key={link.id}
                     className="relative h-full flex items-center border-r last:border-r-0 border-slate-200 group"
                     onMouseEnter={() => {
-                      prefetchPageChunk(link.id);
+                      prefetchPageChunk(link.id, true);
                       handleMouseEnter(link.id, link.hasDropdown);
                     }}
-                    onFocus={() => prefetchPageChunk(link.id)}
+                    onFocus={() => prefetchPageChunk(link.id, true)}
                   >
                     {/* Clean cell link with exact bold typography from reference screenshot */}
                     <a
