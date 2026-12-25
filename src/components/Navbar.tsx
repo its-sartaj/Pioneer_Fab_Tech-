@@ -217,20 +217,26 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onMobil
           <div className="flex items-center justify-between h-18 lg:h-20">
             
             {/* Logo Section - Natural Left Alignment, perfectly balanced with top bar & page grid */}
-            <button 
-              onClick={() => handleLinkClick('home')}
+            <a 
+              href="/"
+              onClick={(e) => {
+                if (!e.ctrlKey && !e.metaKey && !e.shiftKey) {
+                  e.preventDefault();
+                  handleLinkClick('home');
+                }
+              }}
               className="flex items-center text-left py-1 cursor-pointer shrink-0 transition-opacity hover:opacity-95"
-              title="Pioneer Fab Tech Home"
+              aria-label="Pioneer Fab Tech"
             >
               <img 
                 src={COMPANY_INFO.logoUrl} 
-                alt="Pioneer Fab Tech - Innovation Precision Excellence" 
+                alt="Pioneer Fab Tech" 
                 decoding="async"
                 width="240"
                 height="80"
                 className="h-11 sm:h-12 lg:h-14 w-auto max-w-[220px] sm:max-w-[250px] lg:max-w-[270px] aspect-[3/1] object-contain transition-transform duration-200 hover:scale-[1.01]"
               />
-            </button>
+            </a>
 
             {/* Desktop Navigation Links with Clean Column Cells & Thin Vertical Divider Lines */}
             <nav 

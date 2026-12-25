@@ -9,7 +9,7 @@ const BASE_DOMAIN = 'https://www.pioneerfabtech.com';
 
 const ROUTE_META = {
   about: {
-    title: 'About Us | Pioneer Fab Tech - 14+ Years Industrial & Architectural Fabrication Excellence',
+    title: 'About Us | Pioneer Fab Tech',
     description:
       'About Pioneer Fab Tech: ISO 9001 metal fabrication workshop in Vasai-Virar with 14+ years experience, 850+ projects delivered, and 620+ satisfied clients.',
     keywords:
@@ -17,7 +17,7 @@ const ROUTE_META = {
     canonical: `${BASE_DOMAIN}/about`,
   },
   services: {
-    title: 'Our Services | Spiral Staircases, CNC Laser Cutting & SS Railings - Pioneer Fab Tech',
+    title: 'Our Services | Pioneer Fab Tech',
     description:
       'Explore precision fabrication: architectural spiral staircases, CNC laser cutting, SS 304/316 & glass railings, elevator cladding, and steel PEB sheds.',
     keywords:
@@ -25,7 +25,7 @@ const ROUTE_META = {
     canonical: `${BASE_DOMAIN}/services`,
   },
   projects: {
-    title: 'Projects Portfolio | Hyatt Hotels, Malls & Luxury Villas - Pioneer Fab Tech',
+    title: 'Projects Portfolio | Pioneer Fab Tech',
     description:
       'Browse 850+ completed projects by Pioneer Fab Tech: Hyatt Regency Delhi, Hyatt Place Pune, Grand Hyatt Gurgaon, malls, and luxury architectural work.',
     keywords:
@@ -33,7 +33,7 @@ const ROUTE_META = {
     canonical: `${BASE_DOMAIN}/projects`,
   },
   gallery: {
-    title: 'Work Gallery | Real Fabrication Project Photos - Pioneer Fab Tech',
+    title: 'Work Gallery | Pioneer Fab Tech',
     description:
       'Explore our real fabrication gallery: architectural spiral staircases, CNC laser cut jaali, luxury gates, elevator cladding, and SS glass railings.',
     keywords:
@@ -41,7 +41,7 @@ const ROUTE_META = {
     canonical: `${BASE_DOMAIN}/gallery`,
   },
   materials: {
-    title: 'Material Supply | Prime Certified SS, MS, Aluminum & Brass - Pioneer Fab Tech',
+    title: 'Material Supply | Pioneer Fab Tech',
     description:
       'Certified metal supply in Mumbai & Vasai: SS 304/316 coils, sheets, pipes, round & flat bars, structural beams, copper, aluminium, and titanium products.',
     keywords:
@@ -49,7 +49,7 @@ const ROUTE_META = {
     canonical: `${BASE_DOMAIN}/materials`,
   },
   infrastructure: {
-    title: 'Factory Infrastructure & Machinery | CNC Laser & Bending - Pioneer Fab Tech',
+    title: 'Infrastructure | Pioneer Fab Tech',
     description:
       'Tour Pioneer Fab Tech Vasai workshop: CNC fiber laser cutting machines, hydraulic press brakes, argon TIG/MIG welding bays, and 5-ton overhead handling.',
     keywords:
@@ -57,7 +57,7 @@ const ROUTE_META = {
     canonical: `${BASE_DOMAIN}/infrastructure`,
   },
   certificates: {
-    title: 'Certifications & Quality Compliance | ISO Standard - Pioneer Fab Tech',
+    title: 'Certificates | Pioneer Fab Tech',
     description:
       'Pioneer Fab Tech official compliance: Udyam MSME registration, GSTIN, PTEC credentials, Mill Test Certificates (MTC), and ISO 9001 fabrication quality.',
     keywords:
@@ -65,7 +65,7 @@ const ROUTE_META = {
     canonical: `${BASE_DOMAIN}/certificates`,
   },
   contact: {
-    title: 'Contact Us & Free Quote | Vasai-Virar, Palghar, Mumbai - Pioneer Fab Tech',
+    title: 'Contact Us | Pioneer Fab Tech',
     description:
       'Contact Pioneer Fab Tech at Jay Ambe Chawl Lake, Vasai-Virar, Maharashtra for quotes, drawings, and site visits. Call or WhatsApp +91 90295 55233 today.',
     keywords:
@@ -73,7 +73,7 @@ const ROUTE_META = {
     canonical: `${BASE_DOMAIN}/contact`,
   },
   enquiry: {
-    title: 'Request a Free Quote | Architectural & Industrial Fabrication - Pioneer Fab Tech',
+    title: 'Request a Quote | Pioneer Fab Tech',
     description:
       'Submit your CAD drawings, dimensions, or fabrication BOQ to Pioneer Fab Tech for a fast project estimate and free site consultation across Mumbai & Thane.',
     keywords:
